@@ -1,0 +1,94 @@
+/*
+    Samuel Mathenge Profile Style Sheet
+    Contains custom CSS for scroll effects and button animations.
+*/
+
+/* 1. Custom Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #2c2c2c; /* dark-gray */
+}
+::-webkit-scrollbar-thumb {
+    background: #4b5563; /* Gray 600 */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6b7280; /* Gray 500 */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Base styles for dark mode body */
+body {
+    background-color: #1a1a1a; /* charcoal */
+    color: #e0e0e0; /* light-text */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Project Card Hover Effect */
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Lucide icon styling for consistent size */
+.icon {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+}
+
+/* 2. Button Click Animation */
+
+/* Keyframe for a quick press/scale down effect */
+@keyframes click-press {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Apply the animation class to all targeted buttons/links/cards */
+.nav-button, .hero-button, .social-icon, .project-card, .skill-card, .referee-card {
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; /* Smooth transition for hover effects */
+    cursor: pointer;
+}
+
+/* The actual "click" state style */
+.clicked {
+    animation: click-press 0.2s ease-out;
+    transform: scale(0.97); /* Slight permanent press for the duration of the click */
+    box-shadow: none !important; /* Remove shadow on press */
+}
+
+/* 3. Scroll Reveal Animation */
+
+/* Initial state set in HTML (opacity-0 and translate-y-10) */
+.page-section {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    /* This ensures sections are invisible and slightly lowered initially */
+    /* opacity: 0; transform: translateY(40px); */
+}
+
+/* Final state: Visible and in original position */
+.page-section.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay for inner elements for a "staggered" reveal effect */
+.page-section.reveal-visible > * {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition-delay: 0.1s; /* Slight delay */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section > * {
+    opacity: 0;
+    transform: translateY(20px);
+}

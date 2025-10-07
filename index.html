@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel Mathenge | Operations & Strategy</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide icons for professional look -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles (including styles for JS interactions and scroll reveal) -->
+    <style>
+        /* Inter Font is handled by Tailwind Config */
+        body {
+            background-color: #1a1a1a; /* charcoal */
+        }
+        
+        /* --- Click Animation for Buttons and Cards (Used by JS) --- */
+        /* Provides tactile feedback on press */
+        .nav-button.clicked, .hero-button.clicked {
+            transform: scale(0.98);
+            opacity: 0.9;
+            box-shadow: none !important;
+        }
+
+        .project-card.clicked, .skill-card.clicked, .referee-card.clicked {
+            transform: translateY(2px);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); /* subtle glow on click */
+        }
+
+        /* --- Profile Image Hover Effect --- */
+        /* Makes the profile image slightly zoom and brighten on hover */
+        .profile-img-container:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* --- Scroll Reveal Animation (Used by JS) --- */
+        /* Initial state: Hidden and slightly moved down */
+        .page-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Final state: Visible and in place */
+        .page-section.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Aesthetic Improvements: Deeper Hover Glow and Border --- */
+        .project-card, .skill-card, .referee-card {
+             /* Base transition for hover effects */
+            transition: all 0.3s ease-in-out; 
+        }
+
+        .project-card:hover, .skill-card:hover, .referee-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.3); /* Deeper, more noticeable shadow */
+            border-color: #6366f1; /* accent border on hover */
+        }
+
+        /* Adjusting the border line thickness for separation in About section */
+        #about .md\:pl-8 {
+            border-left-width: 2px;
+        }
+
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'charcoal': '#1a1a1a',
+                        'dark-gray': '#2c2c2c',
+                        'light-text': '#e0e0e0',
+                        'accent': '#6366f1', // Indigo 500
+                        'accent-light': '#818cf8', // Indigo 400
+                        'secondary-accent': '#06b6d4', // Cyan 500 for secondary elements/progress
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-charcoal/95 backdrop-blur-sm shadow-xl shadow-black/30 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-accent hover:text-accent-light transition duration-300">S. Mathenge</a>
+            <div class="space-x-4 flex items-center">
+                <a href="#about" class="text-light-text hover:text-accent transition duration-300 hidden sm:inline">About</a>
+                <a href="#projects" class="text-light-text hover:text-accent transition duration-300 hidden sm:inline">Projects</a>
+                <a href="#skills" class="text-light-text hover:text-accent transition duration-300 hidden sm:inline">Skills</a>
+                <a href="#referees" class="text-light-text hover:text-accent transition duration-300 hidden sm:inline">Referees</a>
+                <a href="#contact" class="nav-button bg-accent text-white px-3 py-1 rounded-full text-sm font-medium hover:bg-accent-light transition duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:py-16">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="text-center pt-8 pb-16">
+            <div class="flex flex-col items-center justify-center">
+                
+                <!-- PROFILE PHOTO CONTAINER: Updated to a root-relative path (/resources/) for deployment reliability -->
+                <div class="profile-img-container w-32 h-32 md:w-48 md:h-48 rounded-full bg-dark-gray border-4 border-accent-light overflow-hidden mb-6 shadow-2xl transition-all duration-300 ease-in-out">
+                    <img src="/resources/Sam-Linkedin-Photo.jpeg" 
+                         alt="Samuel Mathenge Profile Photo" 
+                         onerror="this.src='https://placehold.co/192x192/2c2c2c/e0e0e0?text=S.M. Photo'"
+                         class="w-full h-full object-cover transition-transform duration-300 ease-in-out">
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-accent to-secondary-accent">
+                    SAMUEL KIHUNI MATHENGE
+                </h1>
+                <p class="text-lg sm:text-2xl text-light-text/75 font-light max-w-3xl">
+                    Operations Maestro | Strategic Visionary | Impact-Driven Professional
+                </p>
+                <div class="mt-8 flex space-x-4 flex-wrap justify-center">
+                    <a href="#projects" class="hero-button px-6 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent-light transition duration-300 shadow-lg flex items-center mb-4 sm:mb-0">
+                        <i data-lucide="folder" class="w-5 h-5 mr-2"></i> View Projects
+                    </a>
+                    <!-- VIEW CV LINK: Updated to a root-relative path (/resources/) for deployment reliability -->
+                    <a href="/resources/Samuel-Mathenge-CV.pdf" target="_blank" class="hero-button px-6 py-2 border border-secondary-accent bg-dark-gray text-secondary-accent rounded-lg font-medium hover:bg-secondary-accent/20 transition duration-300 shadow-lg flex items-center mb-4 sm:mb-0">
+                        <i data-lucide="file-text" class="w-5 h-5 mr-2"></i> View CV
+                    </a>
+                    <a href="mailto:kiaunisam@gmail.com" class="hero-button px-6 py-2 border border-dark-gray bg-dark-gray text-light-text rounded-lg font-medium hover:border-accent hover:text-accent transition duration-300 shadow-lg flex items-center mb-4 sm:mb-0">
+                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section (Scroll Reveal Applied) -->
+        <section id="about" class="page-section py-12 border-t border-dark-gray/50">
+            <h2 class="text-3xl font-bold mb-6 text-accent">About Me</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 text-light-text leading-relaxed text-lg">
+                    <p class="mb-4">
+                        A Southampton-based operations and administration professional with over **15 years of experience** spanning property, facilities management, insurance, and higher education sectors. My career is defined by a mission to drive meaningful impact through effective **leadership and strategic development**.
+                    </p>
+                    <p>
+                        I specialize in managing teams, coordinating complex construction and business projects, and delivering highly efficient business operations. I bring a strong background in advanced **data analysis (R, SPSS, STATA)** and a commitment to people development and innovative product design to solve societal problems.
+                    </p>
+                </div>
+                <div class="space-y-4 md:col-span-1 border-l border-dark-gray/50 md:pl-8">
+                    <div class="text-light-text">
+                        <span class="font-semibold text-accent-light block">Experience</span>
+                        15+ Years
+                    </div>
+                    <div class="text-light-text">
+                        <span class="font-semibold text-accent-light block">Focus</span>
+                        Operations, Strategy, Data Analysis
+                    </div>
+                    <div class="text-light-text">
+                        <span class="font-semibold text-accent-light block">Education</span>
+                        BSc **Actuarial Science** (Upper Second, 2010)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Projects Section (Scroll Reveal Applied) -->
+        <section id="projects" class="page-section py-16 border-t border-dark-gray/50">
+            <h2 class="text-3xl font-bold mb-10 text-accent">Key Projects & Achievements</h2>
+            <div class="grid md:grid-cols-3 gap-8 overflow-x-auto pb-4">
+
+                <!-- Project Card 1: Ritz Housing - Strategic Operations -->
+                <div class="project-card bg-dark-gray p-6 rounded-xl transform hover:shadow-2xl hover:shadow-accent/20 border border-dark-gray hover:border-accent">
+                    <div class="flex items-center space-x-3 mb-4 text-secondary-accent">
+                        <i data-lucide="building-2" class="icon"></i>
+                        <h3 class="text-xl font-semibold text-light-text">Strategic Operations Management</h3>
+                    </div>
+                    <p class="text-sm text-light-text/80 mb-4">Ritz Housing and Properties Ltd. (2018-2025)</p>
+                    <ul class="text-sm list-disc pl-5 space-y-2 text-light-text/70">
+                        <li>Managed teams of **20+ fulltime staff** across Construction, HR, and IT.</li>
+                        <li>Implemented new reporting systems that **cut project delays by 20%** and boosted client engagement.</li>
+                        <li>Delivered multiple residential construction projects worth **£1M+**, within budget and timelines.</li>
+                    </ul>
+                </div>
+
+                <!-- Project Card 2: Abode Glow - Process Improvement -->
+                <div class="project-card bg-dark-gray p-6 rounded-xl transform hover:shadow-2xl hover:shadow-accent/20 border border-dark-gray hover:border-accent">
+                    <div class="flex items-center space-x-3 mb-4 text-secondary-accent">
+                        <i data-lucide="zap" class="icon"></i>
+                        <h3 class="text-xl font-semibold text-light-text">Process & Client Retention Strategy</h3>
+                    </div>
+                    <p class="text-sm text-light-text/80 mb-4">Abode Glow Clean Care Ltd. (2016-2018)</p>
+                    <ul class="text-sm list-disc pl-5 space-y-2 text-light-text/70">
+                        <li>Directed daily operations, supervising a team of **50+ staff**.</li>
+                        <li>Introduced client service improvements that resulted in **raising contract renewals by 35%** within one year.</li>
+                        <li>Managed the landscaping contract for the British Army Training Unit Kenya.</li>
+                    </ul>
+                </div>
+
+                <!-- Project Card 3: Afri Insurance - Business Growth -->
+                <div class="project-card bg-dark-gray p-6 rounded-xl transform hover:shadow-2xl hover:shadow-accent/20 border border-dark-gray hover:border-accent">
+                    <div class="flex items-center space-x-3 mb-4 text-secondary-accent">
+                        <i data-lucide="trending-up" class="icon"></i>
+                        <h3 class="text-xl font-semibold text-light-text">Business Development & Growth</h3>
+                    </div>
+                    <p class="text-sm text-light-text/80 mb-4">Afri Insurance Agency (2013-2016)</p>
+                    <ul class="text-sm list-disc pl-5 space-y-2 text-light-text/70">
+                        <li>Coordinated day-to-day branch operations and client acquisition.</li>
+                        <li>Grew the client portfolio by **25%** through targeted advisory services and customer retention strategies.</li>
+                        <li>Advised customers about insurance products, ensuring regulatory compliance.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Skills Section (Scroll Reveal Applied) -->
+        <section id="skills" class="page-section py-16 border-t border-dark-gray/50">
+            <h2 class="text-3xl font-bold mb-10 text-accent">Core Skills</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Skill Card 1: Operations -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="factory" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Operations & Administration</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        **Strategic planning**, daily operational oversight, process improvement, facilities management, HR functions.
+                    </p>
+                </div>
+
+                <!-- Skill Card 2: Data Analysis -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="bar-chart-2" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Data Analysis & Reporting</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        Proficient in **R, SPSS, STATA, SAS** for statistical modeling and complex data interpretation.
+                    </p>
+                </div>
+
+                <!-- Skill Card 3: Project Coordination -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="clipboard-check" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Project Coordination & Delivery</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        Full **project lifecycle management** (construction, IT), budgeting, contract negotiation.
+                    </p>
+                </div>
+
+                <!-- Skill Card 4: Team Leadership -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="users" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Team Leadership & Mentorship</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        Managing teams, recruitment, annual **performance appraisals**, and promoting a positive internal climate.
+                    </p>
+                </div>
+
+                <!-- Skill Card 5: Software & Certifications -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="laptop" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Key Software & Certifications</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        **MS Office Suite** (Excel, Access, Project), Adobe Page Maker, **AI Career Essentials** (ALX Africa, 2024).
+                    </p>
+                </div>
+
+                <!-- Skill Card 6: Financial Compliance -->
+                <div class="skill-card p-4 bg-dark-gray rounded-lg shadow-inner">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="credit-card" class="icon text-secondary-accent mr-3"></i>
+                        <h3 class="text-lg font-semibold text-light-text">Financial & Compliance Reporting</h3>
+                    </div>
+                    <p class="text-sm text-light-text/70">
+                        Annual financial statements and **budget oversight**, insurance advisory, regulatory adherence.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Referees Section (Scroll Reveal Applied) -->
+        <section id="referees" class="page-section py-16 border-t border-dark-gray/50">
+            <h2 class="text-3xl font-bold mb-10 text-accent">Professional Referees</h2>
+            <p class="text-light-text/70 mb-8 max-w-2xl">
+                References are provided below for immediate contact, confirming professional history and performance.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Referee 1 -->
+                <div class="referee-card bg-dark-gray p-6 rounded-xl border border-dark-gray hover:border-accent">
+                    <h3 class="text-xl font-semibold text-accent-light mb-2">Jack Njunge</h3>
+                    <p class="text-light-text/80 mb-3">Managing Director at Abode Glow Clean Care Limited</p>
+                    <div class="text-sm space-y-1">
+                        <p class="flex items-center text-light-text/70"><i data-lucide="phone" class="w-4 h-4 mr-2 text-secondary-accent"></i> +254 723 504 046</p>
+                        <p class="text-light-text/70">P.O Box 17827-00100, Nairobi, Kenya</p>
+                    </div>
+                </div>
+
+                <!-- Referee 2 -->
+                <div class="referee-card bg-dark-gray p-6 rounded-xl border border-dark-gray hover:border-accent">
+                    <h3 class="text-xl font-semibold text-accent-light mb-2">Alex Mwangi Mwaura</h3>
+                    <p class="text-light-text/80 mb-3">Managing Director at Ambitech Designers</p>
+                    <div class="text-sm space-y-1">
+                        <p class="flex items-center text-light-text/70"><i data-lucide="phone" class="w-4 h-4 mr-2 text-secondary-accent"></i> +254 725 843 740</p>
+                        <p class="text-light-text/70">P.O Box 4107-01000, Thika, Kenya</p>
+                    </div>
+                </div>
+
+                <!-- Referee 3 -->
+                <div class="referee-card bg-dark-gray p-6 rounded-xl border border-dark-gray hover:border-accent">
+                    <h3 class="text-xl font-semibold text-accent-light mb-2">Hezron Waweru</h3>
+                    <p class="text-light-text/80 mb-3">General Manager at Acuity Insurance Brokers</p>
+                    <div class="text-sm space-y-1">
+                        <p class="flex items-center text-light-text/70"><i data-lucide="phone" class="w-4 h-4 mr-2 text-secondary-accent"></i> +254 722 601 871</p>
+                        <p class="text-light-text/70">P.O Box 73626-00200, Nairobi, Kenya</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="bg-dark-gray py-10 border-t border-dark-gray/50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="text-2xl font-semibold mb-6 text-accent">Connect with Samuel</h3>
+
+            <!-- Social/Contact Icons -->
+            <div class="flex justify-center space-x-6 mb-8">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/samuel-mathenge-4179302a/" target="_blank" class="social-icon text-light-text hover:text-accent transition duration-300 transform hover:scale-110">
+                    <i data-lucide="linkedin" class="w-8 h-8"></i>
+                </a>
+                <!-- GitHub Placeholder -->
+                <a href="#" target="_blank" class="social-icon text-light-text hover:text-accent transition duration-300 transform hover:scale-110" title="GitHub (Placeholder)">
+                    <i data-lucide="github" class="w-8 h-8"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:kiaunisam@gmail.com" class="social-icon text-light-text hover:text-accent transition duration-300 transform hover:scale-110">
+                    <i data-lucide="mail" class="w-8 h-8"></i>
+                </a>
+                <!-- Phone -->
+                <a href="tel:+447346123599" class="social-icon text-light-text hover:text-accent transition duration-300 transform hover:scale-110">
+                    <i data-lucide="phone" class="w-8 h-8"></i>
+                </a>
+            </div>
+
+            <p class="text-sm text-light-text/50">
+                &copy; 2025 Samuel Kihuni Mathenge. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Scroll Reveal and Button Click Effects -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // === Click Animation Logic ===
+            const clickableElements = document.querySelectorAll('.nav-button, .hero-button, .social-icon, .project-card, .skill-card, .referee-card');
+            
+            clickableElements.forEach(element => {
+                element.addEventListener('mousedown', () => {
+                    element.classList.add('clicked');
+                });
+                element.addEventListener('mouseup', () => {
+                    element.classList.remove('clicked');
+                });
+                // Handle touch events for mobile
+                element.addEventListener('touchstart', () => {
+                    element.classList.add('clicked');
+                });
+                element.addEventListener('touchend', () => {
+                    element.classList.remove('clicked');
+                });
+            });
+
+            // === Scroll Reveal Logic (Intersection Observer) ===
+            // Note: CSS for .page-section and .reveal-visible is defined in the <style> block above.
+            const sections = document.querySelectorAll('.page-section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2 // Trigger when 20% of the section is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); // Stop observing once revealed
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
